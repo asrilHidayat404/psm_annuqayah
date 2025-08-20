@@ -4,26 +4,31 @@ namespace App\Http\Controllers;
 
 use App\Models\Struktur;
 use App\Models\Devisi;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class StrukturController extends Controller
 {
     public function index()
-{
-    $struktur = Struktur::with('devisi')->get();
+    {
+        $struktur = Struktur::with('devisi')->get();
 
-    $devisi = Devisi::all();
+        $devisi = Devisi::all();
 
-    return view('admin.struktur.index', compact('struktur', 'devisi'));
-}
+        $anggota = User::where('role', 'Anggota')->get();
+        // dd($anggota);
+
+        return view('admin.struktur.index', compact('struktur', 'devisi', 'anggota'));
+    }
 
 
     public function store(Request $request)
     {
+
         $request->validate([
             'nama' => 'required|string|max:255',
             'devisi_id' => 'required|exists:devisi,id',
-            'status' => 'required|in:Ketua,anggota',
+            'status' => 'required|in:Ketua,Anggota',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
@@ -52,7 +57,7 @@ class StrukturController extends Controller
         $request->validate([
             'nama' => 'required|string|max:255',
             'devisi_id' => 'required|exists:devisi,id',
-            'status' => 'required|in:Ketua,anggota',
+            'status' => 'required|in:Ketua,Anggota',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 

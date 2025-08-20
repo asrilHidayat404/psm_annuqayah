@@ -13,6 +13,6 @@ class Struktur extends Model
 
     public function devisi()
     {
-        return $this->belongsTo(Devisi::class);
+        return $this->belongsTo(Devisi::class, 'devisi_id');
     }
 }
