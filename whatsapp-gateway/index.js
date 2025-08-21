@@ -21,7 +21,7 @@ async function startSock() {
 
     const sock = makeWASocket({
         auth: state,
-        browser: ["Ubuntu", "Chrome", "22.04.4"],
+        browser: ["Windows", "Chrome", "22.04.4"],
     });
 
     sock.ev.on("connection.update", (update) => {
@@ -34,8 +34,9 @@ async function startSock() {
         }
 
         if (connection === "close") {
-            const reason = new Boom(lastDisconnect?.error)?.output?.statusCode;
-            const shouldReconnect = reason !== DisconnectReason.loggedOut;
+            const shouldReconnect =
+                (lastDisconnect.error = Boom)?.output?.statusCode !==
+                DisconnectReason.loggedOut;
             console.log("Koneksi terputus. Reconnect?", shouldReconnect);
             if (shouldReconnect) startSock();
         } else if (connection === "open") {
@@ -71,7 +72,7 @@ async function startSock() {
             const jid = formattedNumber + "@s.whatsapp.net";
             console.table({ formattedNumber, jid });
 
-            await sock.sendMessage("+6285156752475@s.whatsapp.net", { text: message });
+            await sock.sendMessage(jid, { text: message });
 
             res.status(200).json({
                 status: true,

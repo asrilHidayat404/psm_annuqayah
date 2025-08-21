@@ -115,11 +115,15 @@
 
         <div class="settings-body">
             @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
+            <div class="alert alert-success alert-dismissible fade show d-flex justify-content-between align-items-center" role="alert">
+                <div>
+                    <i class="fas fa-check-circle me-2"></i>
+                    {{ session('success') }}
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
             @endif
+
 
             @if($errors->any())
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -184,7 +188,8 @@
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
                             <h6 class="mb-1">{{ $period->nama_kegiatan }}</h6>
-                            <p class="mb-1 text-muted small">
+
+                            <p class="mb-3 text-muted small">
                                 <i class="far fa-calendar-alt me-1"></i>
                                 {{ \Carbon\Carbon::parse($period->mulai)->translatedFormat('d F Y H:i') }} -
                                 {{ \Carbon\Carbon::parse($period->berakhir)->translatedFormat('d F Y H:i') }}
@@ -230,6 +235,53 @@
                         </div>
                     </div>
                 </div>
+                <!-- Modal Edit -->
+                <div class="modal fade" id="editModal{{ $period->id }}" tabindex="-1" aria-labelledby="editModalLabel{{ $period->id }}" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-centered">
+                        <div class="modal-content rounded-3">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title" id="editModalLabel{{ $period->id }}">
+                                    <i class="fas fa-edit me-2"></i>Edit Periode Pendaftaran
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <form action="{{ route('admin.pendaftaran.setting.update', $period->id) }}" method="POST">
+                                @csrf
+                                @method('PUT')
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label for="nama_kegiatan{{ $period->id }}" class="form-label">Nama Kegiatan</label>
+                                        <input type="text" name="nama_kegiatan" id="nama_kegiatan{{ $period->id }}"
+                                            class="form-control" value="{{ $period->nama_kegiatan }}" required>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="mulai{{ $period->id }}" class="form-label">Tanggal Mulai</label>
+                                            <input type="datetime-local" name="mulai" id="mulai{{ $period->id }}"
+                                                class="form-control"
+                                                value="{{ \Carbon\Carbon::parse($period->mulai)->format('Y-m-d\TH:i') }}"
+                                                required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="berakhir{{ $period->id }}" class="form-label">Tanggal Berakhir</label>
+                                            <input type="datetime-local" name="berakhir" id="berakhir{{ $period->id }}"
+                                                class="form-control"
+                                                value="{{ \Carbon\Carbon::parse($period->berakhir)->format('Y-m-d\TH:i') }}"
+                                                required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-1"></i>Simpan Perubahan
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
                 @endforeach
             </div>
             @else
@@ -247,53 +299,7 @@
     </div>
 </div>
 
-<!-- Modal Edit -->
-<div class="modal fade" id="editModal{{ $period->id }}" tabindex="-1" aria-labelledby="editModalLabel{{ $period->id }}" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content rounded-3">
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title" id="editModalLabel{{ $period->id }}">
-                    <i class="fas fa-edit me-2"></i>Edit Periode Pendaftaran
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form action="{{ route('admin.pendaftaran.setting.update', $period->id) }}" method="POST">
-                @csrf
-                @method('PUT')
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="nama_kegiatan{{ $period->id }}" class="form-label">Nama Kegiatan</label>
-                        <input type="text" name="nama_kegiatan" id="nama_kegiatan{{ $period->id }}"
-                            class="form-control" value="{{ $period->nama_kegiatan }}" required>
-                    </div>
 
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="mulai{{ $period->id }}" class="form-label">Tanggal Mulai</label>
-                            <input type="datetime-local" name="mulai" id="mulai{{ $period->id }}"
-                                class="form-control"
-                                value="{{ \Carbon\Carbon::parse($period->mulai)->format('Y-m-d\TH:i') }}"
-                                required>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="berakhir{{ $period->id }}" class="form-label">Tanggal Berakhir</label>
-                            <input type="datetime-local" name="berakhir" id="berakhir{{ $period->id }}"
-                                class="form-control"
-                                value="{{ \Carbon\Carbon::parse($period->berakhir)->format('Y-m-d\TH:i') }}"
-                                required>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-save me-1"></i>Simpan Perubahan
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 
 @endsection
 

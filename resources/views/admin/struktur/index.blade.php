@@ -75,7 +75,7 @@
                         @foreach ($struktur as $item)
                         <tr>
                             <td class="text-center">{{ $loop->iteration }}</td>
-                            <td class="text-center">{{ $item->nama }}</td>
+                            <td class="text-center">{{ $item->user->name }}</td>
                             <td class="text-center">{{ $item->devisi->nama_devisi }}</td>
                             <td class="text-center">{{ $item->status }}</td>
                             <td class="text-center">

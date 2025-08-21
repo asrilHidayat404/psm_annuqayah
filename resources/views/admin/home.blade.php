@@ -41,7 +41,7 @@
                     <div class="card text-white bg-primary shadow">
                         <div class="card-body text-center">
                             <h6 class="card-title">Jumlah Materi</h6>
-                            <h3>42</h3>
+                            <h3>{{ $materi }}</h3>
                         </div>
                     </div>
                 </div>
@@ -49,23 +49,23 @@
                     <div class="card text-white bg-success shadow">
                         <div class="card-body text-center">
                             <h6 class="card-title">Jumlah Kegiatan</h6>
-                            <h3>19</h3>
+                            <h3>{{ $kegiatan }}</h3>
                         </div>
                     </div>
                 </div>
                 <div class="col-sm-6 mb-4">
                     <div class="card text-white bg-info shadow">
                         <div class="card-body text-center">
-                            <h6 class="card-title">Jumlah Admin</h6>
-                            <h3>2</h3>
+                            <h6 class="card-title">Total Anggota UKM</h6>
+                            <h3>{{ $ukmMhs }}</h3>
                         </div>
                     </div>
                 </div>
                 <div class="col-sm-6 mb-4">
                     <div class="card text-white bg-danger shadow">
                         <div class="card-body text-center">
-                            <h6 class="card-title">Total Anggota</h6>
-                            <h3>4</h3>
+                            <h6 class="card-title">Total Anggota Paduan</h6>
+                            <h3>{{ $anggota }}</h3>
                         </div>
                     </div>
                 </div>

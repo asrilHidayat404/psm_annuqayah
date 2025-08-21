@@ -78,13 +78,13 @@
                     <tbody>
                         @foreach ($pendaftar_baru as $item)
                         <tr>
-                            <td class="text-center">{{ $loop->iteration }}</td>
+                            <td class="text-center">{{ $loop->iteration }}.</td>
                             <td>
                                 <div class="d-flex align-items-center gap-4">
                                     <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
                                         {{ substr($item->user->name ?? 'U', 0, 1) }}
                                     </div>
-                                    <div>
+                                    <div class="ml-2">
                                         <h6 class="mb-0">{{ $item->user->name ?? '-' }}</h6>
                                         <small class="text-muted">{{ $item->user->email ?? '-' }}</small>
                                     </div>
@@ -128,15 +128,18 @@
                                             <i class="fas fa-times"></i>
                                         </button>
                                     </form>
+                                    @else
+                                    <p>-</p>
                                     @endif
 
-                                    <form action="{{ route('admin.pendaftaran.setting.destroy', $item->id) }}" method="POST" class="d-inline">
+
+                                    <!-- <form action="{{ route('admin.pendaftaran.setting.destroy', $item->id) }}" method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="button" onclick="confirmDelete(this)" class="btn btn-danger btn-action" title="Hapus">
                                             <i class="fas fa-trash"></i>
                                         </button>
-                                    </form>
+                                    </form> -->
                                 </div>
                             </td>
                         </tr>

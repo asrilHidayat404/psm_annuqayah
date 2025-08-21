@@ -66,7 +66,7 @@
                                 <label for="name" class="form-label fw-semibold">
                                     <i class="fas fa-user me-1 text-primary"></i>Nama Mahasiswa
                                 </label>
-                                <select name="nama" class="form-select form-select-lg" required>
+                                <select name="user_id" class="form-select form-select-lg" required>
                                     <option value="">-- Pilih Mahasiswa --</option>
                                     @foreach ($anggota as $u)
                                     <option value="{{ $u->id }}">{{ $u->name }}</option>

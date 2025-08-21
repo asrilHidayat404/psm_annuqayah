@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('struktur', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
+            $table->foreignId('user_id')->constrained('users');
             $table->foreignId('devisi_id')->constrained('devisi')->onDelete('cascade');
             $table->string('status');
             $table->string('gambar');

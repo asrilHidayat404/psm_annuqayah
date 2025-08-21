@@ -26,13 +26,14 @@ class StrukturController extends Controller
     {
 
         $request->validate([
-            'nama' => 'required|string|max:255',
+            'user_id' => 'required|string|max:255',
             'devisi_id' => 'required|exists:devisi,id',
             'status' => 'required|in:Ketua,Anggota',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
+        // dd($request->all());
 
-        $data = $request->only(['nama', 'devisi_id', 'status']);
+        $data = $request->only(['user_id', 'devisi_id', 'status']);
 
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
@@ -55,14 +56,13 @@ class StrukturController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'nama' => 'required|string|max:255',
             'devisi_id' => 'required|exists:devisi,id',
             'status' => 'required|in:Ketua,Anggota',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $struktur = Struktur::findOrFail($id);
-        $data = $request->only(['nama', 'devisi_id', 'status']);
+        $data = $request->only(['devisi_id', 'status']);
 
         if ($request->hasFile('gambar')) {
             // Optional: unlink($struktur->gambar) if you want to delete the old one
