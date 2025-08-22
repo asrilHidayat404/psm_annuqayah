@@ -121,9 +121,8 @@
             <div class="form-group">
                 <label for="via">Kirim Melalui</label>
                 <select name="via" id="via">
-                    <option value="whatsapp">WhatsApp</option>
+                    <!-- <option value="whatsapp">WhatsApp</option> -->
                     <option value="email">Email</option>
-                    <option value="in-app">In-App</option>
                 </select>
             </div>
 
@@ -141,13 +140,13 @@
                 <button type="submit">Kirim Notifikasi</button>
             </div>
         </form>
-        <h2>Scan QR WhatsApp</h2>
+        <!-- <h2>Scan QR WhatsApp</h2>
         @if(!empty($qr))
         <img src="{{ $qr }}" alt="QR WhatsApp" style="max-width:300px;" />
         <p>Scan QR ini dengan aplikasi WhatsApp untuk login.</p>
         @else
         <p>Tidak ada QR tersedia atau sudah login.</p>
-        @endif
+        @endif -->
 
     </div>
 </div>

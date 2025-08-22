@@ -79,6 +79,6 @@ class AnggotaController extends Controller
             $anggota->delete();
         });
 
-        return back()->with('success', 'Anggota dikeluarkan!');
+        return  redirect()->back()->with('success', 'Anggota dikeluarkan!');
     }
 }

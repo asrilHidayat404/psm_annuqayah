@@ -180,15 +180,15 @@
                 <div class="collapse navbar-collapse" id="navbarContent">
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item"><a class="nav-link active" href="/">Beranda</a></li>
-                        <li class="nav-item"><a class="nav-link" href="/">Tentang</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" href="/">Tentang</a></li> -->
+                        <li class="nav-item"><a class="nav-link" href="/struktur-anggota">Struktur</a></li>
                         @auth
-                        @if (Auth::user()->role == 'anggota')
+                        @if ($isAvailable)
                         <li class="nav-item"><a class="nav-link" href="{{ route('jadwal') }}">Jadwal Kegiatan</a>
                         </li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('lagu') }}">Lagu Cipta</a></li>
                         @endif
                         @endauth
-                        <li class="nav-item"><a class="nav-link" href="/">Dokumentasi</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('pendaftaran') }}">Pendaftaran</a></li>
 
                         @auth

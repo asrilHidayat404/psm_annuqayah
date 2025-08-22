@@ -14,6 +14,7 @@ use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\StrukturController;
 use App\Http\Controllers\DevisiController;
 use App\Http\Controllers\JadwalController;
+use App\Http\Controllers\ManajemenUser;
 use App\Http\Controllers\UserLaguController;
 use App\Models\PendaftaranPaduanSuara;
 use App\Models\PeriodePendaftaran;
@@ -33,10 +34,18 @@ use Illuminate\Support\Facades\Auth;
 //  Route::get('/user/home', [HomeController::class, 'index'])->name('user.home');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/struktur-anggota', [HomeController::class, 'struktur'])->name('struktur');
 
 Auth::routes();
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin', [DashboardController::class, 'index'])->name('admin.home');
+    Route::get('/admin/user-manajemen', [ManajemenUser::class, 'index'])->name('admin.user-manajemen');
+    Route::get('/admin/user-manajemen/create-user', [ManajemenUser::class, 'create'])->name('admin.user-manajemen.create');
+    Route::post('/admin/user-manajemen/create-user/store', [ManajemenUser::class, 'store'])->name('admin.user-manajemen.store');
+    Route::get('/admin/user-manajemen/{user}/edit', [ManajemenUser::class, 'edit'])->name('admin.user-manajemen.edit');
+    Route::put('/admin/user-manajemen/{user}', [ManajemenUser::class, 'update'])->name('admin.user-manajemen.update');
+    Route::delete('/admin/user-manajemen/{user}/delete', [ManajemenUser::class, 'destroy'])->name('admin.user-manajemen.delete');
+
     Route::get('admin/kegiatan', [KegiatanController::class, 'index'])->name('kegiatan');
     Route::post('admin/kegiatan/store', [KegiatanController::class, 'store'])->name('kegiatan.store');
     Route::get('admin/kegiatan/{id}/edit', [KegiatanController::class, 'edit'])->name('kegiatan.edit');
